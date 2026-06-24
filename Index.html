@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RS ❤️</title>
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#ff5c8a;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+.container{
+padding:30px;
+margin-top:50px;
+}
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+}
+#yes{
+background:white;
+color:#ff5c8a;
+}
+#no{
+position:absolute;
+background:#ff2d55;
+color:white;
+}
+#success{
+display:none;
+}
+.heart{
+position:fixed;
+font-size:30px;
+animation:up 4s linear forwards;
+}
+@keyframes up{
+from{transform:translateY(100vh);}
+to{transform:translateY(-100px);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div id="main" class="container">
+
+<h1>💖 Shubh & Riddhuu 💖</h1>
+
+<h2>Will You Be My Forever? ❤️</h2>
+
+<p>
+Cafe ma aaje aavsho medam jii? ☕🥹
+<br><br>
+I MISS YOU JANUDIII ❤️
+<br>
+I LOVE YOU so so so so sooo much 💖
+<br><br>
+Have haa padi didhu aetle aavnuj che hooo medam jii 😘
+<br><br>
+You are my friend ❤️<br>
+My bestfriend ❤️<br>
+My girlfriend ❤️<br>
+My future wife ❤️<br>
+Mari Radha ❤️
+<br><br>
+Just like everything is youuuu 💖
+</p>
+
+<button id="yes">YES ❤️</button>
+<button id="no">NO 😅</button>
+
+</div>
+
+<div id="success" class="container">
+
+<h1>💍 YAYYYYYY ❤️</h1>
+
+<h2>Riddhuu Said YES 💖</h2>
+
+<p>
+I LOVE YOU MEDAM JIII ❤️
+<br><br>
+Forever Yours
+<br><br>
+❤️ SHUBH ❤️
+</p>
+
+</div>
+
+<script>
+
+let no=document.getElementById("no");
+
+function moveBtn(){
+let x=Math.random()*(window.innerWidth-120);
+let y=Math.random()*(window.innerHeight-80);
+
+no.style.left=x+"px";
+no.style.top=y+"px";
+}
+
+no.addEventListener("mouseover",moveBtn);
+no.addEventListener("click",moveBtn);
+
+document.getElementById("yes").onclick=function(){
+
+document.getElementById("main").style.display="none";
+document.getElementById("success").style.display="block";
+
+for(let i=0;i<200;i++){
+setTimeout(createHeart,i*20);
+}
+
+};
+
+function createHeart(){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},4000);
+
+}
+
+</script>
+
+</body>
+</html>
